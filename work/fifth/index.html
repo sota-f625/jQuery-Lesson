@@ -104,11 +104,16 @@
         $('.select').change(function() {
           let value = $(this).val();
 
+          if(value === 'all') {
+            $('.list li').show();
+            return;
+          }
+
           $('.list li').each(function(index, element) {
             let $li = $(element);
             let category = $li.data('category-type');
 
-            if (value === 'all' || value === category) {
+            if (value === category) {
               $li.show();
             } else {
               $li.hide();
